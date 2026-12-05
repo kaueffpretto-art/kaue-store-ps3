@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kauê Store PS3</title>
+<style>
+:root{--red:#f12b35;--bg:#090a0d;--panel:#15171d;--muted:#aeb3bd;--line:#30333c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#351015 0,#090a0d 48%);color:#f5f5f7;font:16px Arial,sans-serif}
+header{padding:26px 18px 20px;text-align:center;border-bottom:1px solid var(--line);background:#0b0c10}
+.logo{font-weight:900;letter-spacing:1px;font-size:clamp(26px,6vw,42px)}.logo span{color:var(--red)}
+.tag{color:var(--muted);margin:8px 0 0}
+main{max-width:1000px;margin:auto;padding:20px 16px 42px}
+.notice{background:#211216;border:1px solid #743039;border-radius:10px;padding:12px 14px;color:#ffdce0;font-size:14px;line-height:1.5}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select{background:#171920;color:#fff;border:1px solid #444955;border-radius:8px;padding:12px;font-size:16px;min-height:44px}
+input{flex:1;min-width:190px}select{min-width:160px}
+h2{font-size:20px;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:linear-gradient(145deg,#1b1d25,#111217);border:1px solid var(--line);border-radius:12px;padding:15px;min-height:140px}
+.icon{font-size:27px}.card h3{margin:9px 0 6px;font-size:18px}.card p{color:var(--muted);font-size:14px;line-height:1.45;margin:0}
+.pill{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:20px;background:#38151a;color:#ff9ca3;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px;border-top:1px solid var(--line)}
+.empty{display:none;color:var(--muted);padding:18px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KAUÊ <span>STORE</span> PS3</div>
+  <p class="tag">Sua central gamer • PS3 Slim + HEN</p>
+</header>
+<main>
+  <div class="notice"><strong>Bem-vindo!</strong> Esta é a primeira versão do catálogo da Kauê Store. Ela organiza homebrews, aplicativos e emuladores gratuitos e legais. Os itens abaixo são espaços de catálogo — nenhum download está hospedado aqui ainda.</div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Pesquisar no catálogo..." aria-label="Pesquisar">
+    <select id="category" aria-label="Categoria">
+      <option value="todos">Todas as categorias</option>
+      <option value="Aplicativos">Aplicativos</option>
+      <option value="Emuladores">Emuladores</option>
+      <option value="Utilitários">Utilitários</option>
+    </select>
+  </div>
+  <h2>Catálogo</h2>
+  <section class="grid" id="catalog">
+    <article class="card" data-category="Aplicativos"><div class="icon">🧰</div><h3>Homebrew</h3><p>Espaço para aplicativos caseiros e ferramentas comunitárias compatíveis com PS3.</p><span class="pill">Aplicativos</span></article>
+    <article class="card" data-category="Emuladores"><div class="icon">🕹️</div><h3>Emuladores</h3><p>Espaço para emuladores de projetos legítimos e seus arquivos oficiais.</p><span class="pill">Emuladores</span></article>
+    <article class="card" data-category="Utilitários"><div class="icon">⚙️</div><h3>Utilitários</h3><p>Espaço para ferramentas de manutenção, organização e gerenciamento do console.</p><span class="pill">Utilitários</span></article>
+    <article class="card" data-category="Aplicativos"><div class="icon">📦</div><h3>Instaladores autorizados</h3><p>Área para pacotes distribuídos legalmente pelos seus desenvolvedores.</p><span class="pill">Aplicativos</span></article>
+  </section>
+  <p class="empty" id="empty">Nenhum item encontrado.</p>
+</main>
+<footer>Kauê Store PS3 • Projeto independente, sem vínculo com a Sony.</footer>
+<script>
+const search=document.getElementById('search'), category=document.getElementById('category');
+function filter(){
+ const q=search.value.toLowerCase().trim(), c=category.value; let visible=0;
+ document.querySelectorAll('.card').forEach(card=>{
+  const ok=(c==='todos'||card.dataset.category===c)&&card.innerText.toLowerCase().includes(q);
+  card.style.display=ok?'block':'none'; if(ok)visible++;
+ });
+ document.getElementById('empty').style.display=visible?'none':'block';
+}
+search.addEventListener('input',filter);category.addEventListener('change',filter);
+</script>
+</body>
+</html>

@@ -1,66 +1,42 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kauê Store PS3</title>
 <style>
-:root{--red:#f12b35;--bg:#090a0d;--panel:#15171d;--muted:#aeb3bd;--line:#30333c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#351015 0,#090a0d 48%);color:#f5f5f7;font:16px Arial,sans-serif}
-header{padding:26px 18px 20px;text-align:center;border-bottom:1px solid var(--line);background:#0b0c10}
-.logo{font-weight:900;letter-spacing:1px;font-size:clamp(26px,6vw,42px)}.logo span{color:var(--red)}
-.tag{color:var(--muted);margin:8px 0 0}
-main{max-width:1000px;margin:auto;padding:20px 16px 42px}
-.notice{background:#211216;border:1px solid #743039;border-radius:10px;padding:12px 14px;color:#ffdce0;font-size:14px;line-height:1.5}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-input,select{background:#171920;color:#fff;border:1px solid #444955;border-radius:8px;padding:12px;font-size:16px;min-height:44px}
-input{flex:1;min-width:190px}select{min-width:160px}
-h2{font-size:20px;margin:24px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.card{background:linear-gradient(145deg,#1b1d25,#111217);border:1px solid var(--line);border-radius:12px;padding:15px;min-height:140px}
-.icon{font-size:27px}.card h3{margin:9px 0 6px;font-size:18px}.card p{color:var(--muted);font-size:14px;line-height:1.45;margin:0}
-.pill{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:20px;background:#38151a;color:#ff9ca3;font-size:12px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:22px;border-top:1px solid var(--line)}
-.empty{display:none;color:var(--muted);padding:18px;text-align:center}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">KAUÊ <span>STORE</span> PS3</div>
-  <p class="tag">Sua central gamer • PS3 Slim + HEN</p>
-</header>
+:root{--r:#f12b35;--bg:#090a0d;--p:#171920;--m:#b7bbc4;--l:#30333c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#351015 0,#090a0d 48%);color:#f5f5f7;font:16px Arial}
+header{text-align:center;padding:25px 16px;background:#0b0c10;border-bottom:1px solid var(--l)}
+.logo{font-size:clamp(27px,6vw,42px);font-weight:900}.logo span{color:var(--r)}.tag{color:var(--m)}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px}nav a{color:white;text-decoration:none;background:#211216;border:1px solid #743039;padding:9px 12px;border-radius:20px}
+main{max-width:1000px;margin:auto;padding:18px 16px 40px}.notice{background:#211216;border:1px solid #743039;border-radius:10px;padding:13px;line-height:1.5;color:#ffdee1}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}input,select{background:var(--p);color:white;border:1px solid #444955;border-radius:8px;padding:12px;font-size:16px;min-height:44px}input{flex:1;min-width:190px}
+h2{font-size:21px;margin:24px 0 12px}.note{color:var(--m);font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.card{background:linear-gradient(145deg,#1b1d25,#111217);border:1px solid var(--l);border-radius:12px;padding:15px;min-height:185px;display:flex;flex-direction:column}
+.icon{font-size:29px}.card h3{margin:9px 0 7px}.card p{color:var(--m);font-size:14px;line-height:1.45;flex:1}
+.pill{display:inline-block;align-self:flex-start;padding:5px 9px;border-radius:20px;background:#38151a;color:#ff9ca3;font-size:12px;margin-bottom:12px}
+.link{display:inline-block;color:white;text-decoration:none;background:#a91f2a;border:1px solid #e3424b;border-radius:8px;padding:10px 12px;font-weight:bold;font-size:14px}
+.empty{display:none;color:var(--m);padding:18px;text-align:center}footer{text-align:center;color:var(--m);font-size:13px;padding:22px;border-top:1px solid var(--l)}
+</style></head><body>
+<header><div class="logo">KAUÊ <span>STORE</span> PS3</div><p class="tag">Sua central gamer • PS3 Slim + HEN</p></header>
+<nav><a href="#apps">Aplicativos</a><a href="#emu">Emuladores</a><a href="#games">Jogos</a><a href="#utils">Utilitários</a></nav>
 <main>
-  <div class="notice"><strong>Bem-vindo!</strong> Esta é a primeira versão do catálogo da Kauê Store. Ela organiza homebrews, aplicativos e emuladores gratuitos e legais. Os itens abaixo são espaços de catálogo — nenhum download está hospedado aqui ainda.</div>
-  <div class="controls">
-    <input id="search" type="search" placeholder="Pesquisar no catálogo..." aria-label="Pesquisar">
-    <select id="category" aria-label="Categoria">
-      <option value="todos">Todas as categorias</option>
-      <option value="Aplicativos">Aplicativos</option>
-      <option value="Emuladores">Emuladores</option>
-      <option value="Utilitários">Utilitários</option>
-    </select>
-  </div>
-  <h2>Catálogo</h2>
-  <section class="grid" id="catalog">
-    <article class="card" data-category="Aplicativos"><div class="icon">🧰</div><h3>Homebrew</h3><p>Espaço para aplicativos caseiros e ferramentas comunitárias compatíveis com PS3.</p><span class="pill">Aplicativos</span></article>
-    <article class="card" data-category="Emuladores"><div class="icon">🕹️</div><h3>Emuladores</h3><p>Espaço para emuladores de projetos legítimos e seus arquivos oficiais.</p><span class="pill">Emuladores</span></article>
-    <article class="card" data-category="Utilitários"><div class="icon">⚙️</div><h3>Utilitários</h3><p>Espaço para ferramentas de manutenção, organização e gerenciamento do console.</p><span class="pill">Utilitários</span></article>
-    <article class="card" data-category="Aplicativos"><div class="icon">📦</div><h3>Instaladores autorizados</h3><p>Área para pacotes distribuídos legalmente pelos seus desenvolvedores.</p><span class="pill">Aplicativos</span></article>
-  </section>
-  <p class="empty" id="empty">Nenhum item encontrado.</p>
-</main>
+<div class="notice"><b>Bem-vindo à Kauê Store!</b> Catálogo independente de projetos para PS3. Os botões levam às páginas dos desenvolvedores. Confira a compatibilidade com o modelo e a versão do sistema antes de instalar. Use somente software e jogos distribuídos legalmente; não disponibilizamos cópias não autorizadas de jogos comerciais.</div>
+<div class="controls"><input id="q" type="search" placeholder="Pesquisar no catálogo..."><select id="cat"><option value="todos">Todas as categorias</option><option>Aplicativos</option><option>Emuladores</option><option>Jogos</option><option>Utilitários</option></select></div>
+<section id="apps"><h2>Aplicativos e homebrews</h2><p class="note">Projetos comunitários. Leia as instruções do desenvolvedor e confirme a compatibilidade com seu PS3 Slim e HEN.</p><div class="grid">
+<article class="card" data-cat="Aplicativos"><div class="icon">🧩</div><h3>webMAN MOD</h3><p>Plugin multifuncional com recursos de gerenciamento, monitoramento e serviços de rede. As funções dependem do ambiente instalado.</p><span class="pill">Aplicativo / plugin</span><a class="link" href="https://github.com/aldostools/webMAN-MOD/releases">Página oficial e versões</a></article>
+<article class="card" data-cat="Aplicativos"><div class="icon">💾</div><h3>Apollo Save Tool</h3><p>Ferramenta homebrew para gerenciar arquivos de save e outros dados compatíveis do PS3.</p><span class="pill">Gerenciador de saves</span><a class="link" href="https://github.com/bucanero/apollo-ps3">Projeto do desenvolvedor</a></article>
+<article class="card" data-cat="Aplicativos"><div class="icon">📚</div><h3>Projetos homebrew PS3</h3><p>Índice comunitário para conhecer projetos, ferramentas e documentação. Confira a origem e a licença de cada item.</p><span class="pill">Catálogo de referência</span><a class="link" href="https://github.com/topics/ps3-homebrew">Explorar projetos</a></article>
+</div></section>
+<section id="emu"><h2>Emuladores</h2><p class="note">Use apenas software e jogos/ROMs que você tenha direito de utilizar.</p><div class="grid">
+<article class="card" data-cat="Emuladores"><div class="icon">🕹️</div><h3>RetroArch</h3><p>Plataforma de emulação e frontend de código aberto. Consulte a documentação para verificar o suporte específico ao PS3.</p><span class="pill">Projeto open source</span><a class="link" href="https://www.retroarch.com/">Site oficial</a></article></div></section>
+<section id="games"><h2>Jogos gratuitos e autorizados</h2><p class="note">Esta seção será preenchida com jogos homebrew, demos e títulos cuja distribuição gratuita seja autorizada pelos criadores.</p><div class="grid">
+<article class="card" data-cat="Jogos"><div class="icon">🎮</div><h3>Em breve</h3><p>Estamos selecionando projetos gratuitos com página oficial e permissão clara de distribuição.</p><span class="pill">Jogos</span></article></div></section>
+<section id="utils"><h2>Utilitários</h2><p class="note">Consulte a documentação e verifique compatibilidade antes de alterar qualquer configuração do console.</p><div class="grid">
+<article class="card" data-cat="Utilitários"><div class="icon">🛠️</div><h3>Documentação PS3HEN</h3><p>Repositório do projeto com informações, histórico e documentação do HEN.</p><span class="pill">Documentação</span><a class="link" href="https://github.com/PS3Xploit/PS3HEN">Projeto PS3Xploit</a></article>
+<article class="card" data-cat="Utilitários"><div class="icon">📦</div><h3>Recursos PS3</h3><p>Referência comunitária de recursos para webMAN MOD e IRISMAN. Confira a origem de cada arquivo.</p><span class="pill">Referência</span><a class="link" href="https://github.com/aldostools/resources">Abrir repositório</a></article></div></section>
+<p class="empty" id="empty">Nenhum item encontrado.</p></main>
 <footer>Kauê Store PS3 • Projeto independente, sem vínculo com a Sony.</footer>
 <script>
-const search=document.getElementById('search'), category=document.getElementById('category');
-function filter(){
- const q=search.value.toLowerCase().trim(), c=category.value; let visible=0;
- document.querySelectorAll('.card').forEach(card=>{
-  const ok=(c==='todos'||card.dataset.category===c)&&card.innerText.toLowerCase().includes(q);
-  card.style.display=ok?'block':'none'; if(ok)visible++;
- });
- document.getElementById('empty').style.display=visible?'none':'block';
-}
-search.addEventListener('input',filter);category.addEventListener('change',filter);
-</script>
-</body>
-</html>
+var q=document.getElementById('q'),cat=document.getElementById('cat');
+function filterCards(){var term=q.value.toLowerCase(),c=cat.value,items=document.querySelectorAll('.card'),n=0;for(var i=0;i<items.length;i++){var x=items[i],ok=(c==='todos'||x.getAttribute('data-cat')===c)&&x.innerText.toLowerCase().indexOf(term)>=0;x.style.display=ok?'flex':'none';if(ok)n++;}document.getElementById('empty').style.display=n?'none':'block';}
+q.addEventListener('input',filterCards);cat.addEventListener('change',filterCards);
+</script></body></html>
